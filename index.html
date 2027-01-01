@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Sammy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Dibujos reutilizables (palmera) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 0 C16 -18 52 -18 80 10 C52 -2 24 -2 0 0Z"/>
+    <g id="palmg">
+      <path d="M52 220 C58 160 52 110 60 66 L67 66 C62 112 68 160 70 220 Z"/>
+      <g transform="translate(63 66)">
+        <use href="#leaf" transform="rotate(-72)"/>
+        <use href="#leaf" transform="rotate(-36)"/>
+        <use href="#leaf" transform="rotate(-2)"/>
+        <use href="#leaf" transform="rotate(34)"/>
+        <use href="#leaf" transform="scale(-1 1) rotate(-72)"/>
+        <use href="#leaf" transform="scale(-1 1) rotate(-36)"/>
+        <use href="#leaf" transform="scale(-1 1) rotate(-2)"/>
+        <use href="#leaf" transform="scale(-1 1) rotate(34)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<!-- Fondo: atardecer caribeño + papel picado -->
+<div class="bg" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="sea"></div>
+  <svg class="palm l" viewBox="-20 0 160 220"><use href="#palmg"/></svg>
+  <svg class="palm r" viewBox="-20 0 160 220"><use href="#palmg"/></svg>
+  <div class="bunting" id="bunting"></div>
+</div>
+
+<main class="stage" id="stage">
+  <div class="scene">
+    <div class="shadow"></div>
+
+    <div class="album" id="album">
+      <!-- el disco, escondido dentro de la funda -->
+      <div class="vinyl"><div class="disc"><span class="lbl">Sam</span></div></div>
+
+      <div class="edge t"></div><div class="edge b"></div>
+      <div class="edge l"></div><div class="edge r"></div>
+
+      <!-- ✏️ REVERSO: lista de canciones (puedes cambiar los títulos) -->
+      <div class="face back">
+        <div class="b-art">
+          <p class="b-top">tracklist</p>
+          <ol>
+            <li><span>01</span> Hola, Sam</li>
+            <li><span>02</span> Lo que pasó</li>
+            <li><span>03</span> Perdóname</li>
+            <li><span>04</span> Lo que extraño</li>
+            <li><span>05</span> ¿Volvemos?</li>
+          </ol>
+          <p class="b-foot">Escrito y producido por Arom Villegas<br>Mezclado con mucho cariño</p>
+        </div>
+      </div>
+
+      <!-- ✏️ PORTADA -->
+      <div class="face front">
+        <div class="art">
+          <div class="c-sun"></div>
+          <div class="c-sea"></div>
+          <svg class="c-palm" viewBox="-20 0 160 220"><use href="#palmg"/></svg>
+          <p class="c-top">un álbum de disculpas</p>
+          <h1 class="c-title">Perdóname,<br>Sammy</h1>
+          <p class="c-bot">Lado A · de Alejandro</p>
+        </div>
+      </div>
+
+      <button class="hit" id="hit" type="button" aria-label="Abrir el álbum"></button>
+    </div>
+  </div>
+
+  <div class="hint" id="hint">
+    <span id="hintMain">Haz clic en el álbum para abrirlo</span>
+    <small id="hintSub">Muévelo para verlo en 3D</small>
+    <button class="flip" id="flip" type="button">Ver el reverso ↻</button>
+  </div>
+</main>
+
+<!-- ✏️ AQUÍ ESTÁ LA CARTA: cambia el texto dentro de <div class="body"> -->
+<div class="overlay" id="overlay">
+  <article class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Carta para Sam">
+    <header class="np">
+      <div class="mini-vinyl"></div>
+      <div class="np-txt">
+        <small>Sonando ahora</small>
+        <b id="songName">Canción para Sam</b>
+      </div>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="icon" id="musicBtn" type="button" aria-label="Pausar la música">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+      </button>
+      <button class="icon" id="close" type="button" aria-label="Cerrar la carta">×</button>
+    </header>
+
+    <div class="body" id="scroller">
+      <h2>Hola, Sam:</h2>
+
+      <p>Sé que quizá no esperabas esta carta, y que el tiempo sin hablar se siente raro. Pero quería escribirte con calma y decirte las cosas como realmente las siento.</p>
+
+      <h3><span>02</span> Lo que pasó</h3>
+      <p>La verdad es que te extraño mucho, aunque digas "pero fue pocos dias", lo sé fueron pocos pero para mi fueron como si fueran años o decadas, me di cuenta que eres una persona muy importante en mi vida sammy y no quiero que te quedes en mi 2026, quiero que seas parte de mi 2027 y que formes parte de mi futuro.</p>
+
+      <h3><span>03</span> Perdóname</h3>
+      <p>Quiero pedirte perdón por todo lo que hice y no hice. Entiendo que te hizo sentir muy mal y que quizas te sentiste vulnerable, y no estuvo bien de mi parte.</p>
+      <p>No quiero justificarme. Solo quiero que sepas que me hago responsable y que me importa lo que sentiste.</p>
+
+      <h3><span>04</span> Lo que extraño</h3>
+      <p>Tu sabes que todo de ti, extraño, para mi estar contigo en llamada es lo más importante que nos puede pasar por es la unica manera de poder estar juntos, todavia tengo grabaciones de como nos la pasabamos riendo jajsjasjaj todavia tengo una grabacion donde estabas tan mal de la garganta que no podias toser bien JAJAJAJAJA. Me enseñaste muchas cosas y tambien yo te enseñe muchas.</p>
+
+      <h3><span>05</span> ¿Volvemos?</h3>
+      <p>No te pido que olvides lo que pasó ni que me respondas ya. Solo te pregunto, con todo el cariño del mundo, si quisieras volver a ser mi mejor amiga.</p>
+
+      <div class="ask" id="ask">
+        <p class="q">¿Quieres volver a ser mi mejor amiga?</p>
+        <div class="btns" id="btns">
+          <button class="btn" id="yes" type="button">Sí, volvamos 💛</button>
+          <button class="btn ghost" id="maybe" type="button">Necesito un tiempo</button>
+        </div>
+        <div class="answer" id="answer" hidden></div>
+      </div>
+    </div>
+
+    <div class="more" id="more">Desliza para seguir leyendo ↓</div>
+  </article>
+</div>
+
+<!-- 🎵 Pon tu canción en esta misma carpeta con el nombre musica.mp3 -->
+<audio id="music" src="audio/Alvaro_Diaz_Yoko.mp3" loop preload="auto"></audio>
+
+<script src="js/script.js"></script>
+</body>
+</html>
